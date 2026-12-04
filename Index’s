@@ -1,0 +1,9 @@
+curl -sk -u elastic:PASSWORD "https://127.0.0.1:9200/_cat/indices?v" | grep -i filebeat | awk '{print $3}' | while read i; do DATE=$(echo "$i" | awk -F- '{print $NF}'); if [[ "$DATE" < "$(date -d '15 days ago' +%Y.%m.%d)" ]]; then echo "Deleting $i"; curl -sk -u elastic:PASSWORD -X DELETE "https://127.0.0.1:9200/$i"; fi; done
+
+
+
+
+
+curl -sk -u elastic:PASSWORD "https://127.0.0.1:9200/_cat/indices?v" | grep -i filebeat | awk '{print $3}' | while read i; do DATE=$(echo "$i" | awk -F- '{print $NF}'); if [[ "$DATE" < "$(date -d '15 days ago' +%Y.%m.%d)" ]]; then echo "Deleting $i"; curl -sk -u elastic:PASSWORD -X DELETE "https://127.0.0.1:9200/$i"; fi; done
+
+curl -sk -u elastic:PASSWORD "https://127.0.0.1:9200/_cat/indices?v" | grep -i filebeat | awk '{print $3}' | while read i; do DATE=$(echo "$i" | awk -F- '{print $NF}'); if [[ "$DATE" < "$(date -d '4 days ago' +%Y.%m.%d)" ]]; then echo "Would delete: $i"; fi; done
