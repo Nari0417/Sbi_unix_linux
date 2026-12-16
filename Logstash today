@@ -1,0 +1,26 @@
+
+# RLMS application timestamp filter
+
+if [message] =~ /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3}/ {
+
+  grok {
+    match => {
+      "message" => "^(?<app_timestamp>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3})"
+    }
+    tag_on_failure => ["_rlms_grok_failure"]
+  }
+
+  if [app_timestamp] {
+    date {
+      match => ["app_timestamp", "yyyy-MM-dd HH:mm:ss,SSS"]
+      target => "@timestamp"
+      timezone => "Asia/Kolkata"
+      tag_on_failure => ["_rlms_date_failure"]
+    }
+  }
+}
+
+# KEEP YOUR EXISTING SYSLOG FILTER BELOW
+if [type] == "syslog" {
+  # Retain existing Grok, syslog_pri and date filters
+}
